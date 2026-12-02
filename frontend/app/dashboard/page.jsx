@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import HistoricoPagamentos from "./HistoricoPagamentos";
 import ModalImovel from "./ModalImovel";
 import {
+  Bell,
   Building2,
   Home,
   KeyRound,
@@ -35,6 +36,7 @@ export default function DashboardProprietario() {
   const [filtroTipo, setFiltroTipo] = useState("TODOS");
   const [avisoRegra, setAvisoRegra] = useState("");
   const [imovelSelecionado, setImovelSelecionado] = useState(null);
+  const [totalNotificacoes, setTotalNotificacoes] = useState(0);
 
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000/api").replace(/\/$/, "");
 
@@ -55,6 +57,23 @@ export default function DashboardProprietario() {
       }
 
       if (resposta.ok) {
+        const respNotif = await fetch(`${apiUrl}/contratos/minhas-notificacoes`, {
+  headers: { Authorization: `Bearer ${token}` },
+});
+if (respNotif.ok) {
+  const dadosNotif = await respNotif.json();
+  const contratosPend = (dadosNotif.contratos || []).filter(
+    (c) =>
+      c.papel === "PROPRIETARIO" &&
+      (c.status === "AGUARDANDO_REVISAO" ||
+        c.status === "AGUARDANDO_ASSINATURAS" ||
+        c.perto_do_fim),
+  );
+  const convitesResp = (dadosNotif.convites || []).filter(
+    (c) => c.papel === "PROPRIETARIO" && c.status === "RESPONDIDO",
+  );
+  setTotalNotificacoes(contratosPend.length + convitesResp.length);
+}
         const dados = await resposta.json();
         setImoveis(Array.isArray(dados) ? dados : dados.dados || []);
       } else {
@@ -234,6 +253,15 @@ export default function DashboardProprietario() {
             <Link href="/dashboard/dados-recebimento" className="nav-item">
               <Wallet size={18} />
               <span>Dados bancários</span>
+              <Link href="/dashboard/notificacoes" className="nav-item">
+  <Bell size={18} />
+  <span>Notificações</span>
+  {totalNotificacoes > 0 && (
+    <span className="ml-auto rounded-full bg-teal px-2 py-0.5 text-xs font-bold text-white">
+      {totalNotificacoes}
+    </span>
+  )}
+</Link>
             </Link>
             <BotaoPerfil perfilAtual="PROPRIETARIO" className="nav-item" />
           </nav>
