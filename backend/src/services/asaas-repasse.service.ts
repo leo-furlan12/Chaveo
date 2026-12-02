@@ -2,9 +2,6 @@ import { BadGatewayException, ConflictException, Injectable, Logger, NotFoundExc
 import { randomUUID } from 'node:crypto';
 import { DataSource, IsNull } from 'typeorm';
 import { ErroRequisicaoAsaas, consultarTransferenciaAsaas, criarTransferenciaAsaas } from '../lib/asaas';
-import { Injectable, Logger } from '@nestjs/common';
-import { DataSource } from 'typeorm';
-import { ErroRequisicaoAsaas, criarTransferenciaAsaas } from '../lib/asaas';
 import { Fatura } from '../database/entities/fatura.entity';
 import { Repasse } from '../database/entities/repasse.entity';
 import { Usuario } from '../database/entities/usuario.entity';
@@ -25,7 +22,7 @@ export class AsaasRepasseService {
   constructor(
     private readonly dataSource: DataSource,
     private readonly cripto: DadosRecebimentoCriptoService,
-  ) {}
+  ) { }
 
   async reagendarRepasse(faturaId: string, locadorId: string) {
     await this.dataSource.transaction(async (manager) => {
@@ -89,11 +86,11 @@ export class AsaasRepasseService {
   }
   // Cria no máximo um repasse por fatura e só o solicita após a confirmação do pagamento.
   async iniciarRepasseDaFatura(faturaId: string): Promise<void> {
-    const destino = await this.buscarDestinoDoProprietario(faturaId);
-    if (!destino) {
-      throw new Error(`Configure os dados de recebimento do proprietário da fatura ${faturaId}.`);
-    }
-
+    /*  const destino = await this.buscarDestinoDoProprietario(faturaId);
+      if (!destino) {
+        throw new Error(`Configure os dados de recebimento do proprietário da fatura ${faturaId}.`);
+      }
+  */
     const referenciaExterna = `repasse-fatura-${faturaId}`;
     const repasse = await this.dataSource.transaction(async (gerenciador) => {
       const repositorioFatura = gerenciador.getRepository(Fatura);
@@ -212,8 +209,8 @@ export class AsaasRepasseService {
       : null;
     const encontrado = repasse ?? (transferencia.externalReference
       ? await repositorio.findOne({
-          where: { referencia_externa: transferencia.externalReference },
-        })
+        where: { referencia_externa: transferencia.externalReference },
+      })
       : null);
 
     if (!encontrado || (transferencia.id && encontrado.asaas_transfer_id &&

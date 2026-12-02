@@ -429,10 +429,7 @@ pdf.text(
   { align: 'center' },
 );
 
-pdf.text(
-  `${contrato.imovel.cidade}/${contrato.imovel.estado}, ${dataDocumento}.`,
-  { align: 'center' },
-);
+
 
 pdf.text(
   `${contrato.imovel.cidade}/${contrato.imovel.estado}, ${dataBase}.`,

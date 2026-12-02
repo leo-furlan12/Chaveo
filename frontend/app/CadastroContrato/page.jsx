@@ -43,7 +43,15 @@ function ConteudoCadastroContrato() {
   const [statusContrato, setStatusContrato] = useState("");
   const [gerandoConvite, setGerandoConvite] = useState(false);
   const [imovel, setImovel] = useState(null);
-
+     
+    const NOMES_DESPESAS = {
+      agua: "Água",
+      luz: "Luz",
+      internet: "Internet",
+      gas: "Gás",
+      condominio: "Condomínio",
+      iptu: "IPTU",
+    };
   //busca os dados do imóvel e verifica se já existe contrato cadastrado para ele
   useEffect(() => {
     if (!imovelId && !contratoId) {
@@ -412,14 +420,7 @@ function ConteudoCadastroContrato() {
     const contratoAprovado =
       statusContrato === "AGUARDANDO_ASSINATURAS" ||
       statusContrato === "CONCLUIDO";
-    const NOMES_DESPESAS = {
-      agua: "Água",
-      luz: "Luz",
-      internet: "Internet",
-      gas: "Gás",
-      condominio: "Condomínio",
-      iptu: "IPTU",
-    };
+ 
 
     return (
       <main className="min-h-screen bg-linear-to-b from-ink from-60% to-ink-soft flex justify-center items-center p-6">
@@ -681,11 +682,11 @@ function ConteudoCadastroContrato() {
                   onChange={() => alterarDespesa("iptu")}
                 />
                 <p className="mt-2 text-sm">
-  Despesas selecionadas:{" "}
-  {despesas.length > 0
-    ? despesas.map((item) => NOMES_DESPESAS[item] || item).join(", ")
-    : "Nenhuma"}
-</p>
+                  Despesas selecionadas:{" "}
+                  {despesas.length > 0
+                    ? despesas.map((item) => NOMES_DESPESAS[item] || item).join(", ")
+                    : "Nenhuma"}
+                </p>
               </div>
             )}
 

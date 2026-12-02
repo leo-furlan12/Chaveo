@@ -45,13 +45,18 @@ export default function ConviteContrato() {
           if (!respostaDestino.ok) {
             throw new Error(dadosDestino.message || "Convite indisponível.");
           }
+const destino = typeof dadosDestino.possui_conta === "boolean"
+            ? (dadosDestino.possui_conta ? "LOGIN" : "CADASTRO")
+            : dadosDestino.destino;
 
-          if (dadosDestino.destino === "CADASTRO") {
+         
+         
+          if (destino === "CADASTRO") {
             router.replace(`/cadastro?convite=${conviteCodificado}`);
             return;
           }
 
-          if (dadosDestino.destino === "LOGIN") {
+          if (destino === "LOGIN") {
             router.replace(`/login?redirect=${encodeURIComponent(caminhoConvite)}`);
             return;
           }
