@@ -229,14 +229,7 @@ function ConteudoAnaliseCadastral() {
     if (decisao === "APROVADA") {
       const pendencias = [];
 
-      if (
-        !contrato?.locatario?.rg ||
-        !contrato?.locatario?.nacionalidade ||
-        !contrato?.locatario?.estado_civil ||
-        !contrato?.locatario?.profissao
-      ) {
-        pendencias.push("qualificação civil completa do inquilino");
-      }
+     
 
       if (
         !contrato?.ocupacao_locatario ||

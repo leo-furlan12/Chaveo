@@ -189,11 +189,20 @@ pdf_assinado_path: string | null;
   })
   data_assinatura_final: Date | null;
 
-  @Column({
+@Column({
     name: 'data_emissao_pdf',
-    type: 'timestamptz',
+    type: 'timestamp',
     nullable: true,
   })
   data_emissao_pdf: Date | null;
+
+  @Column({
+    name: 'interesse_renovacao',
+    type: 'varchar',
+    length: 20,
+    nullable: true,
+  })
+  interesse_renovacao: 'SIM' | 'NAO' | null;
 }
+
 
