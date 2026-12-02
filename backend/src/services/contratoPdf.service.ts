@@ -430,12 +430,6 @@ pdf.text(
 );
 
 
-
-pdf.text(
-  `${contrato.imovel.cidade}/${contrato.imovel.estado}, ${dataBase}.`,
-  { align: 'center' },
-);
-
 pdf.moveDown(2);
 // assinaturas do locador e locatario
 pdf.font('Helvetica').fontSize(11);

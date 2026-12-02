@@ -253,7 +253,9 @@ if (respNotif.ok) {
             <Link href="/dashboard/dados-recebimento" className="nav-item">
               <Wallet size={18} />
               <span>Dados bancários</span>
-              <Link href="/dashboard/notificacoes" className="nav-item">
+              
+            </Link>
+            <Link href="/dashboard/minhas-notificacoes" className="nav-item">
   <Bell size={18} />
   <span>Notificações</span>
   {totalNotificacoes > 0 && (
@@ -262,7 +264,6 @@ if (respNotif.ok) {
     </span>
   )}
 </Link>
-            </Link>
             <BotaoPerfil perfilAtual="PROPRIETARIO" className="nav-item" />
           </nav>
         </div>
